@@ -1,0 +1,46 @@
+#!/bin/sh
+
+# PROVIDE: engenho
+# REQUIRE: NETWORKING podman_service
+# KEYWORD: shutdown
+
+# Add the following to /etc/rc.conf[.local] to enable this service:
+#
+# engenho_enable="YES"
+#
+# Optional settings:
+# engenho_config="/usr/local/etc/engenho/engenho.yaml"
+# engenho_data_dir="/var/db/engenho"
+# engenho_log="/var/log/engenho.log"
+
+. /etc/rc.subr
+
+name=engenho
+rcvar=engenho_enable
+
+: ${engenho_enable:=NO}
+: ${engenho_config:="%%PREFIX%%/etc/engenho/engenho.yaml"}
+: ${engenho_data_dir:="/var/db/engenho"}
+: ${engenho_log:="/var/log/engenho.log"}
+
+command="%%PREFIX%%/bin/engenho"
+pidfile="/var/run/${name}.pid"
+required_files="${engenho_config}"
+start_precmd="engenho_prestart"
+start_cmd="engenho_start"
+
+engenho_prestart()
+{
+    install -d -o root -g wheel -m 0750 "${engenho_data_dir}"
+}
+
+engenho_start()
+{
+    startmsg "Starting ${name}."
+    /usr/sbin/daemon -f -p "${pidfile}" -o "${engenho_log}" \
+        /usr/bin/env NO_COLOR=1 ENGENHO_CONFIG="${engenho_config}" \
+        "${command}" daemon
+}
+
+load_rc_config ${name}
+run_rc_command "$1"

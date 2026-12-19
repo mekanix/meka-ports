@@ -1,0 +1,20 @@
+[
+{
+  type: install
+  message: <<EOM
+Engenho uses Podman's libpod API by default. Enable its API service and create
+engenho's configuration before starting the daemon:
+
+  # service podman_service enable
+  # service podman_service start
+  # cp /usr/local/etc/engenho/engenho.yaml.sample \
+      /usr/local/etc/engenho/engenho.yaml
+  # service engenho enable
+  # service engenho start
+
+The daemon writes its kubeconfig to /var/db/engenho/kubeconfig. Linux OCI
+images additionally require Linux emulation and the Netavark PF anchors; see
+the Podman package message for their setup.
+EOM
+}
+]

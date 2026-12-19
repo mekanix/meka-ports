@@ -1,0 +1,4 @@
+Engenho is a typed, attested, Rust-native Kubernetes runtime. It combines the
+API server, durable store, scheduler, controllers, and kubelet in one daemon.
+This port includes the daemon, its MCP operator interface, and the cluster
+configuration renderer, with Podman as the default OCI container backend.

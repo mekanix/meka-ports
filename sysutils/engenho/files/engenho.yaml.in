@@ -1,0 +1,10 @@
+runtime:
+  listen_addr: "127.0.0.1:6443"
+  data_dir: "/var/db/engenho"
+  node_name: "engenho"
+  kubelet_backend: podman_api
+  podman_binary: "%%PREFIX%%/bin/podman"
+  node_manifests_dir: "%%PREFIX%%/etc/engenho/manifests.d"
+
+networking:
+  datapath_mode: compute_only
